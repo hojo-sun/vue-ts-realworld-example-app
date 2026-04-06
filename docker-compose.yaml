@@ -1,0 +1,15 @@
+services:
+  vue-app:
+    build:
+      context: .          # Контекст - корень проекта (где package.json)
+      dockerfile: Dockerfile
+    container_name: realworld-vue
+    ports:
+      - "8080:80"
+    networks:
+      - conduit-network
+
+networks:
+  conduit-network:
+    driver: bridge
+    name: conduit-network
